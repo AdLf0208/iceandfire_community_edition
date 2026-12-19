@@ -1,5 +1,13 @@
 {
   "title": "itemGroup.iceandfire.dragons",
   "icon": "iceandfire:dragonegg_red",
-  "items": ["iceandfire:dragonegg_red"]
+  "items": [
+    "iceandfire:dragonegg_red",
+    "iceandfire:dragonscales_red",
+    "iceandfire:fire_dragon_flesh",
+    "iceandfire:dragonbone",
+    "iceandfire:fire_dragon_blood",
+    "iceandfire:fire_dragon_heart",
+    "iceandfire:dragon_skull_fire"
+  ]
 }

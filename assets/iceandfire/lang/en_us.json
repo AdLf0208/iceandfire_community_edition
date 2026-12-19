@@ -1,6 +1,14 @@
 {
   "block.iceandfire.dragon_egg": "Dragon Egg",
   "item.iceandfire.dragonegg_red": "Dragon Egg",
+  "item.iceandfire.dragonscales": "Dragon Scales",
+  "item.iceandfire.dragonscales_red": "Dragon Scales",
+  "item.iceandfire.fire_dragon_flesh": "Fire Dragon Flesh",
+  "item.iceandfire.dragonbone": "Dragon Bone",
+  "item.iceandfire.fire_dragon_blood": "Fire Dragon Blood",
+  "item.iceandfire.fire_dragon_heart": "Fire Dragon Heart",
+  "item.iceandfire.dragon_skull_fire": "Dragon Skull",
   "entity.iceandfire.fire_dragon": "Fire Dragon",
-  "itemGroup.iceandfire.dragons": "Ice and Fire"
+  "itemGroup.iceandfire.dragons": "Ice and Fire",
+  "sound.iceandfire.subtitle.dragon_hatch": "Dragon hatches"
 }

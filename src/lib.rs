@@ -17,6 +17,8 @@
 //! one type: see `notes.md` for the mapping and the measured reason.
 
 pub mod glue;
+pub mod model_data;
+pub mod render;
 pub mod runtime;
 
 use mod_api::{
@@ -62,6 +64,64 @@ impl Hooks for Mod {
         glue::dragon_tick(host, event)
     }
 
+    /// A player right-clicks an entity: a live owned dragon is mounted
+    /// (`DragonBaseEntity.java:1197-1207`); a dragon's corpse is harvested for its
+    /// loot table (`:1290-1317`); every other click is left alone.
+    fn entity_interact(
+        &self,
+        host: mod_api::HostSide<'_>,
+        event: &mut mod_api::EntityInteractEvent<'_>,
+    ) -> Option<mod_api::InteractionResult> {
+        glue::entity_interact(host, event)
+    }
+
+    /// A player's key packet: a dragon they ride reads their keys
+    /// (`DragonBaseEntity.travel:2080-2168`).
+    fn player_input(&self, _host: &mut dyn ServerHost, event: &mut mod_api::PlayerInputEvent<'_>) {
+        glue::player_input(event);
+    }
+
+    /// A player attacked an entity: a strike from a dragon's rider starts the
+    /// fire charge's fuse (`DragonBaseEntity.travel:2376-2380`).
+    fn attack_entity(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::AttackEntityEvent<'_>,
+    ) -> Flow {
+        glue::rider_attack(host, event);
+        Flow::Continue
+    }
+
+    /// Keep this port's flying projectiles for the impact answer: without a
+    /// listener the tick keeps no copy to tell.
+    fn hears_projectile_impacts(
+        &self,
+        _host: &dyn mod_api::Host,
+        event: &mut mod_api::HearsProjectileImpactsEvent,
+    ) {
+        glue::hears_impacts(event);
+    }
+
+    /// A projectile hit something: this port's fire charge damages what it hit
+    /// (`DragonChargeEntity.onHit`); another projectile is left alone.
+    fn projectile_impact(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::ProjectileImpactEvent<'_>,
+    ) -> Flow {
+        glue::projectile_impact(host, event)
+    }
+
+    /// A dying dragon drops nothing: upstream harvests the body by hand instead
+    /// (`DragonBaseEntity.java:2603,1290-1317`).
+    fn living_drops(
+        &self,
+        _host: &mut dyn ServerHost,
+        event: &mut mod_api::LivingDropsEvent<'_>,
+    ) -> Flow {
+        glue::dragon_drops(event)
+    }
+
     /// A level finished its tick: arm the eggs placed this tick (the level's own tick
     /// is where a block tick may be asked for) and summon the dragons whose eggs
     /// hatched.
@@ -74,6 +134,16 @@ impl Hooks for Mod {
             return;
         };
         glue::level_tick(host, event.level);
+    }
+
+    /// The client's entity renderers: the fire dragon gets its own model
+    /// (`render::FireDragonRenderer`) in place of its template's.
+    fn register_entity_renderers(
+        &self,
+        _context: &RegistrationContext,
+        event: &mut mod_api::RegisterEntityRenderersEvent<'_>,
+    ) {
+        render::register(event);
     }
 }
 
